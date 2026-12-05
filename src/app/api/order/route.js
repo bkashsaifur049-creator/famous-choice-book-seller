@@ -1,8 +1,6 @@
 import nodemailer from "nodemailer";
 
-export const runtime = "nodejs";
-
-function esc(value) {
+export default function esc(value) {
   const str = String(value ?? "");
 
   return str
