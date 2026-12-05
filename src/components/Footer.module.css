@@ -1,0 +1,143 @@
+.footer {
+  background: #111;
+  color: #ddd;
+  padding: 28px 20px 24px;
+  text-align: center;
+}
+
+.top {
+  max-width: 1100px;
+  margin: 0 auto 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.burger {
+  width: 44px;
+  height: 44px;
+  border: 1.5px solid #444;
+  border-radius: 12px;
+  background: transparent;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+}
+
+.burger span {
+  display: block;
+  width: 22px;
+  height: 2.5px;
+  border-radius: 2px;
+  background: #fff;
+  transition: transform 0.3s, opacity 0.3s;
+}
+
+.active span:nth-child(1) {
+  transform: translateY(7.5px) rotate(45deg);
+}
+.active span:nth-child(2) {
+  opacity: 0;
+}
+.active span:nth-child(3) {
+  transform: translateY(-7.5px) rotate(-45deg);
+}
+
+.brand {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #fff;
+}
+
+.brand span {
+  background: linear-gradient(90deg, #ff4e50, #f9d423);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.waBtn {
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: #25d366;
+  color: #fff;
+  font-weight: 700;
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.menu {
+  max-width: 420px;
+  margin: 0 auto 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px;
+  border-radius: 14px;
+  background: #1c1c1c;
+}
+
+.menu a {
+  padding: 12px;
+  border-radius: 10px;
+  color: #fff;
+  text-decoration: none;
+  font-size: 16px;
+}
+
+.menu a:hover {
+  background: #2a2a2a;
+}
+
+.address,
+.update,
+.copy {
+  margin: 6px 0 0;
+  font-size: 14px;
+}
+
+.update {
+  color: #f9d423;
+}
+
+.copy {
+  color: #777;
+  font-size: 13px;
+}
+
+.float {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 9000;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: #25d366;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 20px rgba(37, 211, 102, 0.5);
+  transition: transform 0.2s;
+}
+
+.float:hover {
+  transform: scale(1.08);
+}
+
+@media (max-width: 480px) {
+  .brand {
+    font-size: 18px;
+  }
+  .waBtn {
+    padding: 9px 12px;
+    font-size: 13px;
+  }
+}
