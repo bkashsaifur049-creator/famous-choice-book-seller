@@ -1,21 +1,19 @@
 
+
 import nodemailer from "nodemailer";
 
 export const runtime = "nodejs";
 
-const esc = (value) => {
-  const replacements = {
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    '"': "&quot;",
-    "'": "&#39;",
-  };
+function esc(value) {
+  const str = String(value ?? "");
 
-  return String(value ?? "").replace(/[&<>"']/g, (char) => {
-    return replacements[char];
-  });
-};
+  return str
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#39;");
+}
 
 export async function POST(req) {
   try {
@@ -60,20 +58,11 @@ export async function POST(req) {
       from: `"Famous Choice" <${process.env.GMAIL_USER}>`,
       to: process.env.ORDER_TO_EMAIL || process.env.GMAIL_USER,
       subject: `নতুন অর্ডার: ${safeBook}`,
-
       html: `
         <h2>নতুন বইয়ের অর্ডার</h2>
-
         <p><b>বই:</b> ${esc(safeBook)}</p>
-
-        <p>
-          <b>দাম:</b>
-          ৳${unit} × ${qty} =
-          <b>৳${unit * qty}</b>
-        </p>
-
+        <p><b>দাম:</b> ৳${unit} × ${qty} = <b>৳${unit * qty}</b></p>
         <hr/>
-
         <p><b>নাম:</b> ${esc(name)}</p>
         <p><b>মোবাইল:</b> ${esc(phone)}</p>
         <p><b>ঠিকানা:</b> ${esc(address)}</p>
